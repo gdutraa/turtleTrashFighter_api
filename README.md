@@ -1,10 +1,8 @@
-# TTF API
+# ⚙️ TTF API
 
 <div align="center">
 
-*API REST do jogo Turtle Trash Fighter: contas de jogadores, saves em múltiplos slots e configurações na nuvem*
-
-**API em produção:** [https://ttf-api.onrender.com](https://ttf-api.onrender.com)
+**API REST do Turtle Trash Fighter: contas de jogadores, saves em múltiplos slots e configurações na nuvem.**
 
 [![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.13-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
@@ -13,68 +11,66 @@
 [![Maven](https://img.shields.io/badge/Maven-3.9-C71A36?logo=apachemaven&logoColor=white)](https://maven.apache.org/)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-<p align="center">
-  <a href="#sobre"><img src="https://img.shields.io/badge/Sobre-6366f1?style=for-the-badge&logo=book&logoColor=white" /></a>
-  <a href="#funcionalidades"><img src="https://img.shields.io/badge/Funcionalidades-8b5cf6?style=for-the-badge&logo=star&logoColor=white" /></a>
-  <a href="#tecnologias"><img src="https://img.shields.io/badge/Tecnologias-ec4899?style=for-the-badge&logo=stackshare&logoColor=white" /></a>
-  <a href="#instalação"><img src="https://img.shields.io/badge/Instalação-10b981?style=for-the-badge&logo=download&logoColor=white" /></a>
-  <a href="#endpoints"><img src="https://img.shields.io/badge/Endpoints-3b82f6?style=for-the-badge&logo=fastapi&logoColor=white" /></a>
-  <a href="#segurança"><img src="https://img.shields.io/badge/Segurança-f59e0b?style=for-the-badge&logo=shield&logoColor=white" /></a>
-</p>
+[![Jogo](https://img.shields.io/badge/Jogo-6366f1?style=for-the-badge&logo=unity&logoColor=white)](https://github.com/gdutraa/turtleTrashFighter_jogo)
+[![API](https://img.shields.io/badge/API-8b5cf6?style=for-the-badge&logo=springboot&logoColor=white)](https://github.com/gdutraa/turtleTrashFighter_api)
+[![Aplicativo](https://img.shields.io/badge/Aplicativo-ec4899?style=for-the-badge&logo=android&logoColor=white)](https://github.com/gdutraa/turtleTrashFighter_app)
+
+**API em produção:** [https://ttf-api.onrender.com](https://ttf-api.onrender.com)
 
 </div>
 
 ---
 
-## Sobre
+## 📌 Sobre
 
-A *TTF API* é o backend do jogo [Turtle Trash Fighter](https://github.com/pedronjm/Tecnologia-sustentavel-Turtle-trash-fighter). Ela permite que o jogador acesse o mesmo progresso de qualquer dispositivo, autenticado por login e senha.
+A **TTF API** é o backend do jogo [Turtle Trash Fighter](https://github.com/gdutraa/turtleTrashFighter_jogo). Ela permite que o jogador acesse o mesmo progresso de qualquer dispositivo, autenticado por login e senha.
 
 ### Fluxo de funcionamento
 
-```
-Jogo (Unity)  →  POST /auth/login  →  API gera o JWT  →  Unity guarda o token
-      └──────────  PUT /saves (Authorization: Bearer <token>)  ──────────►  API persiste no PostgreSQL
+```text
+Jogo (Unity) → POST /auth/login → API gera o JWT → Unity guarda o token
+      └────── PUT /saves (Authorization: Bearer <token>) ──────►
+                         API persiste no PostgreSQL
 ```
 
 ### Responsabilidades
 
-- *Autenticação* de jogadores com JWT
-- *Saves na nuvem* em múltiplos slots por jogador
-- *Configurações* de volume e teclas remapeadas por conta
-- *Avatar* do jogador (upload e download de imagem)
-- *Rotas administrativas* para limpeza de saves
+- **Autenticação:** jogadores por meio de JWT.
+- **Saves na nuvem:** múltiplos slots por jogador.
+- **Configurações:** volume e teclas remapeadas por conta.
+- **Avatar:** upload e download de imagem.
+- **Administração:** rotas administrativas para limpeza de saves.
 
 ---
 
-## Funcionalidades
+## ⭐ Funcionalidades
 
 ### Contas
 
-- Cadastro e login com `login` e senha
-- Senhas armazenadas com hash BCrypt
-- Token JWT com validade de 120 minutos
-- Upload e consulta do avatar do jogador
-- Usuário administrador criado automaticamente na inicialização
+- Cadastro e login com `login` e senha.
+- Senhas armazenadas com hash BCrypt.
+- Token JWT com validade de 120 minutos.
+- Upload e consulta do avatar do jogador.
+- Usuário administrador criado automaticamente na inicialização.
 
 ### Saves
 
-- Vários slots de save por usuário
-- Personagem escolhido, dificuldade, cena e checkpoint
-- Vida atual e máxima, pontuação e número de mortes
-- Resíduos coletados por tipo: maçã, vidro, papel, plástico, metal e eletrônicos
-- Itens coletados e inimigos derrotados, para não reaparecerem ao carregar o save
-- Percentual de conclusão e indicador de tutorial
+- Vários slots de save por usuário.
+- Personagem escolhido, dificuldade, cena e checkpoint.
+- Vida atual e máxima, pontuação e número de mortes.
+- Resíduos coletados por tipo: maçã, vidro, papel, plástico, metal e eletrônicos.
+- Itens coletados e inimigos derrotados, para não reaparecerem ao carregar o save.
+- Percentual de conclusão e indicador de tutorial.
 
 ### Configurações
 
-- Volume geral, música e efeitos sonoros
-- Teclas de esquerda, direita, pular, dash, interagir, ataque curto (melee) e ataque longo (ranger)
-- Restauração das configurações padrão
+- Volume geral, música e efeitos sonoros.
+- Teclas de esquerda, direita, pular, dash, interagir, ataque curto (melee) e ataque longo (ranger).
+- Restauração das configurações padrão.
 
 ---
 
-## Tecnologias
+## 🛠️ Tecnologias
 
 | Tecnologia | Versão | Descrição |
 |------------|--------|-----------|
@@ -84,32 +80,32 @@ Jogo (Unity)  →  POST /auth/login  →  API gera o JWT  →  Unity guarda o to
 | Spring Security | - | Autenticação e autorização |
 | Spring Data JPA / Hibernate | - | Persistência |
 | [JJWT](https://github.com/jwtk/jjwt) | 0.11.5 | Geração e validação de tokens JWT |
-| [PostgreSQL](https://www.postgresql.org/) | - | Banco de dados (driver `org.postgresql`) |
+| [PostgreSQL](https://www.postgresql.org/) | - | Banco de dados |
 | [Lombok](https://projectlombok.org/) | - | Redução de código repetitivo |
 | [Maven](https://maven.apache.org/) | 3.9.14 (wrapper) | Build e dependências |
 
 ### DevOps e ferramentas
 
-- *Controle de versão:* Git e GitHub
-- *Contêiner:* Docker (build em duas etapas com `eclipse-temurin:21`)
-- *Hospedagem:* [Render](https://render.com/)
-- *Testes manuais:* Insomnia (`insomnia-ttf-api.json`) e REST Client (`ComunicadeTTF.rest`)
+- **Controle de versão:** Git e GitHub.
+- **Contêiner:** Docker (build em duas etapas com `eclipse-temurin:21`).
+- **Hospedagem:** [Render](https://render.com/).
+- **Testes manuais:** Insomnia (`insomnia-ttf-api.json`) e REST Client (`ComunicadeTTF.rest`).
 
 ---
 
-## Instalação
+## 📥 Instalação
 
 ### Pré-requisitos
 
-- JDK 21
-- PostgreSQL
-- Git (o Maven não precisa ser instalado, o projeto inclui o `mvnw`)
+- JDK 21.
+- PostgreSQL.
+- Git (o Maven não precisa ser instalado, o projeto inclui o `mvnw`).
 
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/pedronjm/ttf-api.git
-cd ttf-api
+git clone https://github.com/gdutraa/turtleTrashFighter_api.git
+cd turtleTrashFighter_api
 ```
 
 ### 2. Crie o banco de dados
@@ -127,14 +123,14 @@ O Hibernate cria e atualiza as tabelas automaticamente (`ddl-auto: update`). O e
 | `DATABASE_URL` | Sim | - | URL JDBC do banco |
 | `DATABASE_USERNAME` | Sim | - | Usuário do banco |
 | `DATABASE_PASSWORD` | Sim | - | Senha do banco |
-| `JWT_SECRET` | Recomendada | valor de desenvolvimento | Chave de assinatura dos tokens |
+| `JWT_SECRET` | Recomendada | Valor de desenvolvimento | Chave de assinatura dos tokens |
 | `ADMIN_LOGIN` | Não | `admin` | Login do administrador |
-| `ADMIN_PASSWORD` | Recomendada | valor de desenvolvimento | Senha do administrador |
+| `ADMIN_PASSWORD` | Recomendada | Valor de desenvolvimento | Senha do administrador |
 | `ADMIN_NAME` | Não | `Administrador` | Nome de exibição do administrador |
 
 > Em produção, defina sempre `JWT_SECRET` e `ADMIN_PASSWORD`. Os valores padrão existem apenas para desenvolvimento.
 
-Linux / macOS:
+**Linux / macOS:**
 
 ```bash
 export DATABASE_URL=jdbc:postgresql://localhost:5432/turtle_trash_fighter
@@ -143,7 +139,7 @@ export DATABASE_PASSWORD=sua_senha
 export JWT_SECRET=uma-chave-longa-e-aleatoria
 ```
 
-PowerShell:
+**PowerShell:**
 
 ```powershell
 $env:DATABASE_URL="jdbc:postgresql://localhost:5432/turtle_trash_fighter"
@@ -158,14 +154,19 @@ $env:JWT_SECRET="uma-chave-longa-e-aleatoria"
 ./mvnw spring-boot:run
 ```
 
-No Windows: `mvnw.cmd spring-boot:run`.
+No Windows:
 
-A API estará em `http://localhost:8080`.
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+A API estará disponível em `http://localhost:8080`.
 
 ### Alternativa com Docker
 
 ```bash
 docker build -t ttf-api .
+
 docker run -p 8080:8080 \
   -e DATABASE_URL=jdbc:postgresql://host.docker.internal:5432/turtle_trash_fighter \
   -e DATABASE_USERNAME=postgres \
@@ -178,7 +179,9 @@ No Linux, acrescente `--add-host=host.docker.internal:host-gateway`.
 
 ---
 
-## Endpoints
+## 🌐 Endpoints
+
+### Ambientes
 
 | Ambiente | URL base |
 |----------|----------|
@@ -221,7 +224,7 @@ Rotas protegidas exigem o cabeçalho `Authorization: Bearer <token>`, com o toke
 | DELETE | `/admin/saves/user/{login}` | Remove todos os saves de um usuário | Admin |
 | DELETE | `/admin/saves` | Remove todos os saves | Admin |
 
-### Exemplos
+### Exemplos de requisições
 
 **Cadastro**
 
@@ -302,7 +305,7 @@ Authorization: Bearer <token>
 
 ---
 
-## Modelo de dados
+## 🗄️ Modelo de dados
 
 ### `game_users`
 
@@ -350,9 +353,9 @@ Configurações do jogador.
 
 ---
 
-## Arquitetura
+## 🏗️ Arquitetura
 
-```
+```text
 ┌──────────────────┐   HTTP / REST + JWT   ┌──────────────────────┐   JPA   ┌────────────┐
 │   Jogo (Unity)   │ ────────────────────► │   API Spring Boot    │ ──────► │ PostgreSQL │
 └──────────────────┘                       └──────────────────────┘         └────────────┘
@@ -360,11 +363,11 @@ Configurações do jogador.
 
 ### Estrutura do projeto (`br.cefetmg.comunidadettf`)
 
-```
+```text
 config/       # Criação do usuário administrador
 controller/   # Endpoints REST (auth, saves, settings, admin, home)
 dto/          # Objetos de requisição e resposta
-model/game/   # Entidades JPA (GameUser, GameSave, GameSettings)
+model/game/  # Entidades JPA (GameUser, GameSave, GameSettings)
 repository/   # Acesso a dados
 security/     # Configuração de segurança, filtro e serviço JWT
 service/      # Regras de negócio
@@ -372,64 +375,76 @@ service/      # Regras de negócio
 
 ---
 
-## Segurança
+## 🔐 Segurança
 
-- Autenticação stateless por token JWT, validada por filtro a cada requisição
-- Senhas armazenadas com hash BCrypt
-- Rotas `/admin/**` restritas ao papel `ADMIN`
-- Cada jogador acessa apenas os próprios saves e configurações
-- CORS configurado para as requisições do jogo
-- Credenciais do banco, chave JWT e senha do administrador fornecidas por variáveis de ambiente
+- Autenticação stateless por token JWT, validada por filtro a cada requisição.
+- Senhas armazenadas com hash BCrypt.
+- Rotas `/admin/**` restritas ao papel `ADMIN`.
+- Cada jogador acessa apenas os próprios saves e configurações.
+- CORS configurado para as requisições do jogo.
+- Credenciais do banco, chave JWT e senha do administrador fornecidas por variáveis de ambiente.
 
 ---
 
-## Testes
+## 🧪 Testes
+
+Execute os testes automatizados:
 
 ```bash
 ./mvnw test
 ```
 
-Para testar manualmente as rotas, importe `insomnia-ttf-api.json` no Insomnia ou use o arquivo `src/main/resources/restClient/ComunicadeTTF.rest`. O teste de integração entre jogo e API fica no repositório do [jogo](https://github.com/pedronjm/Tecnologia-sustentavel-Turtle-trash-fighter) (`test_integration.py`).
+Para testar manualmente as rotas, importe `insomnia-ttf-api.json` no Insomnia ou use o arquivo `src/main/resources/restClient/ComunicadeTTF.rest`.
+
+O teste de integração entre jogo e API fica no repositório do [Turtle Trash Fighter](https://github.com/gdutraa/turtleTrashFighter_jogo), no arquivo `test_integration.py`.
 
 ---
 
-## Projetos relacionados
+## 🔗 Projetos relacionados
 
-- 🎮 [Turtle Trash Fighter (jogo em Unity)](https://github.com/pedronjm/Tecnologia-sustentavel-Turtle-trash-fighter)
+A TTF API faz parte do ecossistema Turtle Trash Fighter, composto por três projetos:
 
----
-
-## Contribuindo
-
-1. Faça um *fork* do projeto
-2. Crie uma *branch* (`git checkout -b feature/MinhaFeature`)
-3. Faça o *commit* (`git commit -m 'Adiciona MinhaFeature'`)
-4. Envie a branch (`git push origin feature/MinhaFeature`)
-5. Abra um *Pull Request*
+| Projeto | Descrição | Repositório |
+|---------|-----------|-------------|
+| 🎮 Jogo | Jogo desenvolvido em Unity | [turtleTrashFighter_jogo](https://github.com/gdutraa/turtleTrashFighter_jogo) |
+| ⚙️ API | Backend, autenticação e persistência de dados | [turtleTrashFighter_api](https://github.com/gdutraa/turtleTrashFighter_api) |
+| 📱 Aplicativo | Aplicativo complementar do projeto | [turtleTrashFighter_app](https://github.com/gdutraa/turtleTrashFighter_app) |
 
 ---
 
-## Reportar Bugs
+## 🤝 Contribuindo
 
-Abra uma [issue](https://github.com/pedronjm/ttf-api/issues) com:
-
-- Descrição do problema
-- Passos para reproduzir
-- Requisição enviada e resposta recebida
-- Comportamento esperado e atual
-- Ambiente (local ou produção)
+1. Faça um *fork* do projeto.
+2. Crie uma *branch* (`git checkout -b feature/MinhaFeature`).
+3. Faça o *commit* (`git commit -m 'Adiciona MinhaFeature'`).
+4. Envie a branch (`git push origin feature/MinhaFeature`).
+5. Abra um *Pull Request*.
 
 ---
 
-## Autores
+## 🐛 Reportar Bugs
 
-- *Gabriel Dutra* - Desenvolvimento - [@gdutraa](https://github.com/gdutraa)
-- *Pedro Nicolini* - Desenvolvimento - [@pedronjm](https://github.com/pedronjm)
+Abra uma [issue](https://github.com/gdutraa/turtleTrashFighter_api/issues) com:
 
-Projeto acadêmico do curso de Desenvolvimento de Sistemas do *CEFET-MG, campus Timóteo*.
+- Descrição do problema.
+- Passos para reproduzir.
+- Requisição enviada e resposta recebida.
+- Comportamento esperado e atual.
+- Ambiente (local ou produção).
+
+---
+
+## 👨‍💻 Autores
+
+- **Gabriel Dutra** — Desenvolvimento — [@gdutraa](https://github.com/gdutraa).
+- **Pedro Nicolini** — Desenvolvimento — [@pedronjm](https://github.com/pedronjm).
+
+Projeto acadêmico do curso de Desenvolvimento de Sistemas do **CEFET-MG, campus Timóteo**.
 
 ---
 
 <div align="center">
-<a href="#ttf-api"><img src="https://img.shields.io/badge/⬆️_Voltar_ao_Topo-6366f1?style=for-the-badge" /></a>
+
+[![Voltar ao topo](https://img.shields.io/badge/⬆️_Voltar_ao_Topo-6366f1?style=for-the-badge)](#-ttf-api)
+
 </div>
