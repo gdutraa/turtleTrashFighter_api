@@ -1,4 +1,4 @@
-# ⚙️ TTF API
+# TTF API
 
 <div align="center">
 
